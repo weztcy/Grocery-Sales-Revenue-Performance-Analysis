@@ -1,0 +1,97 @@
+city_id,city_name,zipcode,country_id,country_name,raw_country_code,standardized_country_code
+96,Pittsburgh,14257,32,United States,AR,US
+95,Garland,73265,32,United States,AR,US
+94,Yonkers,07430,32,United States,AR,US
+93,Jersey,55355,32,United States,AR,US
+92,Hialeah,34375,32,United States,AR,US
+91,Jacksonville,68274,32,United States,AR,US
+90,Grand Rapids,70862,32,United States,AR,US
+89,St. Paul,77998,32,United States,AR,US
+88,Seattle,20135,32,United States,AR,US
+87,Los Angeles,63756,32,United States,AR,US
+86,San Jose,45666,32,United States,AR,US
+85,St. Petersburg,88713,32,United States,AR,US
+84,Newark,31536,32,United States,AR,US
+83,Aurora,40050,32,United States,AR,US
+82,Charlotte,39774,32,United States,AR,US
+81,Sacramento,81966,32,United States,AR,US
+80,New Orleans,35640,32,United States,AR,US
+79,Oklahoma,40472,32,United States,AR,US
+78,San Diego,83701,32,United States,AR,US
+77,Louisville,04409,32,United States,AR,US
+76,Birmingham,14935,32,United States,AR,US
+75,San Antonio,03863,32,United States,AR,US
+74,Tampa,81280,32,United States,AR,US
+73,Santa Ana,23419,32,United States,AR,US
+72,Honolulu,93782,32,United States,AR,US
+71,Phoenix,84193,32,United States,AR,US
+70,Rochester,00415,32,United States,AR,US
+69,Oakland,29029,32,United States,AR,US
+68,Anchorage,29493,32,United States,AR,US
+67,Corpus Christi,78414,32,United States,AR,US
+66,Shreveport,82101,32,United States,AR,US
+65,Baltimore,89197,32,United States,AR,US
+64,Raleigh,20327,32,United States,AR,US
+63,Tulsa,69923,32,United States,AR,US
+62,Mobile,78861,32,United States,AR,US
+61,Miami,06794,32,United States,AR,US
+60,Fort Worth,41769,32,United States,AR,US
+59,Kansas,56647,32,United States,AR,US
+58,Columbus,87987,32,United States,AR,US
+57,Nashville,60874,32,United States,AR,US
+56,Stockton,46777,32,United States,AR,US
+55,Houston,95800,32,United States,AR,US
+54,Albuquerque,55358,32,United States,AR,US
+53,Las Vegas,90989,32,United States,AR,US
+52,Madison,14626,32,United States,AR,US
+51,Portland,79636,32,United States,AR,US
+50,Cincinnati,83634,32,United States,AR,US
+49,Montgomery,08944,32,United States,AR,US
+48,Long Beach,97859,32,United States,AR,US
+47,San Francisco,00157,32,United States,AR,US
+46,New York,17104,32,United States,AR,US
+45,Dallas,20151,32,United States,AR,US
+44,Memphis,73999,32,United States,AR,US
+43,Glendale,32198,32,United States,AR,US
+42,Denver,18752,32,United States,AR,US
+41,Bakersfield,13915,32,United States,AR,US
+40,Cleveland,51352,32,United States,AR,US
+39,Lubbock,58464,32,United States,AR,US
+38,Richmond,72757,32,United States,AR,US
+37,Fresno,90795,32,United States,AR,US
+36,Detroit,72819,32,United States,AR,US
+35,Greensboro,35659,32,United States,AR,US
+34,Fort Wayne,48982,32,United States,AR,US
+33,Minneapolis,95451,32,United States,AR,US
+32,Jackson,40971,32,United States,AR,US
+31,Wichita,93028,32,United States,AR,US
+30,Philadelphia,17498,32,United States,AR,US
+29,Washington,63454,32,United States,AR,US
+28,Tucson,34760,32,United States,AR,US
+27,Mesa,60852,32,United States,AR,US
+26,Des Moines,40742,32,United States,AR,US
+25,Boston,59548,32,United States,AR,US
+24,Lincoln,95386,32,United States,AR,US
+23,Anaheim,21500,32,United States,AR,US
+22,Baton Rouge,21874,32,United States,AR,US
+21,Milwaukee,78846,32,United States,AR,US
+20,El Paso,95963,32,United States,AR,US
+19,Omaha,24733,32,United States,AR,US
+18,Little Rock,81251,32,United States,AR,US
+17,St. Louis,19382,32,United States,AR,US
+16,Norfolk,88825,32,United States,AR,US
+15,Colorado,88609,32,United States,AR,US
+14,Indianapolis,81678,32,United States,AR,US
+13,Akron,83448,32,United States,AR,US
+12,Tacoma,43085,32,United States,AR,US
+11,Spokane,38103,32,United States,AR,US
+10,Toledo,52048,32,United States,AR,US
+9,Atlanta,66212,32,United States,AR,US
+8,Arlington,12654,32,United States,AR,US
+7,Riverside,01439,32,United States,AR,US
+6,Austin,00781,32,United States,AR,US
+5,Virginia Beach,62389,32,United States,AR,US
+4,Fremont,20641,32,United States,AR,US
+3,Chicago,44751,32,United States,AR,US
+2,Buffalo,17420,32,United States,AR,US
+1,Dayton,80563,32,United States,AR,US
