@@ -43,7 +43,7 @@ def run_sql_file(con: duckdb.DuckDBPyConnection, sql_file: Path) -> None:
 def main() -> None:
     files = sys.argv[1:]
     if not files:
-        print("Usage: python script/run_sql.py <sql_file1> [<sql_file2> ...]")
+        print("Usage: python scripts/run_sql.py <sql_file1> [<sql_file2> ...]")
         sys.exit(1)
     con = duckdb.connect(str(DB_PATH))
     for f in files:

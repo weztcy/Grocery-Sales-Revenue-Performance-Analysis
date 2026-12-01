@@ -48,7 +48,7 @@ The project analyzes seven relational CSV source tables structured in a snowflak
 |---|---|---|
 | Query Language | PostgreSQL-Compatible SQL | Data profiling, non-destructive cleaning, feature engineering, CTEs, window functions, and analytical views |
 | Analytical Engine | DuckDB | High-speed columnar SQL execution across 6.76M transaction rows and pre-aggregated analytics cubes |
-| Automation & Runner | Python | Orchestrating sequential SQL pipeline execution (`script/run_sql.py`) and backend database querying |
+| Automation & Runner | Python | Orchestrating sequential SQL pipeline execution (`scripts/run_sql.py`) and backend database querying |
 | Web Dashboard Framework | Next.js, React, TypeScript | Interactive dark-mode executive dashboard (`dashboard/sql/`) with dynamic filter API routes |
 | Styling & Icons | Tailwind CSS, Lucide React | Responsive layout, dark-mode telemetry styling, and clean executive iconography |
 | Data Visualization | Recharts, Canva | Interactive bar/combo charts in the web dashboard and 15-slide executive presentation deck |
@@ -73,7 +73,7 @@ All ten standardized Data Analytics stages were executed sequentially and docume
 
 ## Data Cleaning
 
-Data profiling in `script/03_data_quality.sql` confirmed zero primary key duplicates and zero orphan foreign keys across all seven tables, allowing `script/04_cleaning_transformation.sql` to focus non-destructively on five structural quality issues without dropping valid sales records.
+Data profiling in `scripts/03_data_quality.sql` confirmed zero primary key duplicates and zero orphan foreign keys across all seven tables, allowing `scripts/04_cleaning_transformation.sql` to focus non-destructively on five structural quality issues without dropping valid sales records.
 
 | Issue Identified | Affected Table & Column | Cleaning Action | Rows Affected | Rationale |
 |---|---|---|---|---|
@@ -83,7 +83,7 @@ Data profiling in `script/03_data_quality.sql` confirmed zero primary key duplic
 | `'Unknown'` string placeholders | `raw.products.Resistant`, `IsAllergic` | Converted to `NULL` in `*_clean` columns via `NULLIF(..., 'Unknown')` while keeping `*_raw` | 140 / 130 SKUs | Separates missing metadata from valid categorical attributes |
 | Country code mismatch | `raw.countries.CountryCode` (`CountryID = 32`) | Standardized `United States` to `'US'` in `standardized_country_code` (keeping `raw_country_code = 'AR'`) | 96 active cities | Aligns geographic ISO coding while preserving source auditability |
 
-1. Execute quality checks across raw tables to quantify null rates, key uniqueness, and domain ranges (`script/03_data_quality.sql`).
+1. Execute quality checks across raw tables to quantify null rates, key uniqueness, and domain ranges (`scripts/03_data_quality.sql`).
 2. Trim string attributes and normalize country codes (`CountryID = 32` to `'US'`) while retaining raw columns for traceability.
 3. Convert `'Unknown'` product flags to `NULL` and cast `Zipcode` to `VARCHAR` and `VitalityDays` to `INTEGER`.
 4. Reconstruct transaction revenue values and tag missing `SalesDate` rows with `has_valid_date` instead of deleting records.
@@ -91,7 +91,7 @@ Data profiling in `script/03_data_quality.sql` confirmed zero primary key duplic
 
 ## Data Transformation & Preparation
 
-Transformation logic in `script/04_cleaning_transformation.sql` and `script/07_views.sql` integrates the snowflake dimensions into `clean.fact_sales`, engineers commercial segmentation variables, and pre-computes analytical summary cubes in `analytics.*` for sub-100ms dashboard responsiveness.
+Transformation logic in `scripts/04_cleaning_transformation.sql` and `scripts/07_views.sql` integrates the snowflake dimensions into `clean.fact_sales`, engineers commercial segmentation variables, and pre-computes analytical summary cubes in `analytics.*` for sub-100ms dashboard responsiveness.
 
 | Transformation / Feature | Target Table | SQL Logic / Formula | Analytical Purpose |
 |---|---|---|---|
@@ -110,7 +110,7 @@ Transformation logic in `script/04_cleaning_transformation.sql` and `script/07_v
 
 ## Statistical Analysis
 
-Descriptive profiling, quantile dispersion, and Pearson correlation analyses in `script/05_eda.sql` and `script/06_analysis.sql` test linear relationships between price, promotional discount rates, basket quantities, and realized order values across all 6,758,125 transactions.
+Descriptive profiling, quantile dispersion, and Pearson correlation analyses in `scripts/05_eda.sql` and `scripts/06_analysis.sql` test linear relationships between price, promotional discount rates, basket quantities, and realized order values across all 6,758,125 transactions.
 
 | Statistical Metric / Pair | Observed Result | Statistical Interpretation |
 |---|---|---|
@@ -122,7 +122,7 @@ Descriptive profiling, quantile dispersion, and Pearson correlation analyses in 
 | Pearson $r$ (`quantity` vs `net_revenue`) | `+0.6497` | Basket unit quantity contributes nearly equally to order value variance |
 
 ```sql
--- Pearson correlation matrix across transaction drivers (script/05_eda.sql)
+-- Pearson correlation matrix across transaction drivers (scripts/05_eda.sql)
 SELECT
     ROUND(CORR(unit_price, quantity), 4) AS corr_price_qty,
     ROUND(CORR(discount_rate, quantity), 4) AS corr_disc_qty,
@@ -155,10 +155,10 @@ Key fields from the reconciled analytical star model (`clean.fact_sales`, `clean
 
 ## SQL Queries
 
-PostgreSQL-compatible SQL scripts in `script/` implement schema definition ([01_schema.sql](script/01_schema.sql)), ingestion ([02_load_data.sql](script/02_load_data.sql)), quality auditing ([03_data_quality.sql](script/03_data_quality.sql)), cleaning and transformation ([04_cleaning_transformation.sql](script/04_cleaning_transformation.sql)), EDA ([05_eda.sql](script/05_eda.sql)), business analysis ([06_analysis.sql](script/06_analysis.sql)), and pre-aggregated views ([07_views.sql](script/07_views.sql)).
+PostgreSQL-compatible SQL scripts in `scripts/` implement schema definition ([01_schema.sql](scripts/01_schema.sql)), ingestion ([02_load_data.sql](scripts/02_load_data.sql)), quality auditing ([03_data_quality.sql](scripts/03_data_quality.sql)), cleaning and transformation ([04_cleaning_transformation.sql](scripts/04_cleaning_transformation.sql)), EDA ([05_eda.sql](scripts/05_eda.sql)), business analysis ([06_analysis.sql](scripts/06_analysis.sql)), and pre-aggregated views ([07_views.sql](scripts/07_views.sql)).
 
 ```sql
--- Customer Spend Quartile Segmentation via NTILE(4) (script/06_analysis.sql)
+-- Customer Spend Quartile Segmentation via NTILE(4) (scripts/06_analysis.sql)
 WITH cust_agg AS (
     SELECT
         customer_id,
@@ -367,7 +367,7 @@ Because `dataset/sales.csv` (493.07 MB) and `dataset/grocery_sales.duckdb` (587.
    ```
 2. **Build the DuckDB Analytical Database (`raw`, `clean`, `analytics`):** Run the numbered SQL scripts sequentially using the Python runner from the repository root:
    ```bash
-   python script/run_sql.py script/01_schema.sql script/02_load_data.sql script/03_data_quality.sql script/04_cleaning_transformation.sql script/05_eda.sql script/06_analysis.sql script/07_views.sql
+   python scripts/run_sql.py scripts/01_schema.sql scripts/02_load_data.sql scripts/03_data_quality.sql scripts/04_cleaning_transformation.sql scripts/05_eda.sql scripts/06_analysis.sql scripts/07_views.sql
    ```
 3. **Install & Launch the Interactive Dashboard:** Navigate to `dashboard/sql/`, install Node.js dependencies, build the production bundle, and start the server:
    ```bash
